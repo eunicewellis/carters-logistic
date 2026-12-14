@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     "Carters Logistics",
     "worldwide",
   ],
-  metadataBase: new URL("https://carterslogistic.com"),
+  metadataBase: new URL("https://carters-logistic-omega-vercel.app"),
 };
 
 export default function RootLayout({

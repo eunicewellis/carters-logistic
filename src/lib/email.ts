@@ -2,7 +2,7 @@ import { Resend } from "resend";
 import type { Shipment } from "@/types";
 
 const FROM =
-  process.env.EMAIL_FROM || "Carters Logistics <support@carterslogistic.com>";
+  process.env.EMAIL_FROM || "Carters Logistics <support@carters-logistic-omega-vercel.app>";
 
 const MONTHS = [
   "January",
@@ -56,7 +56,7 @@ export async function sendTrackingEmail(
 
   const resend = new Resend(apiKey);
   const siteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://carterslogistic.com";
+    process.env.NEXT_PUBLIC_SITE_URL || "https://carters-logistic-omega-vercel.app";
   const trackingUrl = `${siteUrl}/track?number=${encodeURIComponent(
     shipment.trackingNumber
   )}`;
