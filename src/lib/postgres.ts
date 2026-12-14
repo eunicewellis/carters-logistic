@@ -9,8 +9,11 @@ type Primitive = string | number | boolean | undefined | null;
 // Different integrations expose the connection string under different names
 // (e.g. "Vercel Postgres" sets POSTGRES_URL, while a direct Neon integration
 // may only set POSTGRES_URL_NON_POOLING or DATABASE_URL). Accept the common ones.
+// Also support CARTER_POSTGRES_URL and CARTER_DATABASE_URL for custom prefixes.
 function getConnectionString(): string | undefined {
   return (
+    process.env.CARTER_POSTGRES_URL ||
+    process.env.CARTER_DATABASE_URL ||
     process.env.POSTGRES_URL ||
     process.env.POSTGRES_URL_NON_POOLING ||
     process.env.DATABASE_URL
